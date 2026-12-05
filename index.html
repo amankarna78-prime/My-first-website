@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Valmonte — Art Direction Portfolio</title>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Caveat+Brush&family=Anton&display=swap">
+<style>
+  /* Registered custom properties for smooth mask-image edge fade transitions */
+  @property --mt {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+  @property --m0 {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+  @property --mb {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+  @property --ms {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+
+  :root {
+    --stage-900: #4a0d18;
+    --stage-800: #821f2d;
+    --stage-700: #821f2d;
+    --accent: #f0d6c6;
+    --ink: #0d0f0e;
+    --hint-ink: #ffffff;
+    --desc-ink: #ffffff;
+    --nav-ink: #3a0a14;
+    --logo-ink: #ffffff;
+
+    --n: 1px;
+    --glide: 1.6s;
+    --mbs: 0.2;
+    --th: 180px;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--stage-900);
+    color: var(--ink);
+    font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+
+  button, a {
+    font-family: inherit;
+    color: inherit;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Initial hidden state before JS entrance */
+  .js .pre {
+    opacity: 0;
+  }
+
+  /* Stage background */
+  .stage {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #4f0f1a 0%, #852831 33%, #b45355 55%, #daa493 78%, #ead3c1 100%);
+  }
+
+  /* 1440x810 photographic scene frame */
+  .frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1440px;
+    height: 810px;
+    transform-origin: 0 0;
+    will-change: transform;
+    --mt: 0px;
+    --m0: 0px;
+    --mb: 0px;
+    --ms: 0px;
+    transition:
+      --mt var(--glide) cubic-bezier(.65, 0, .35, 1),
+      --m0 var(--glide) cubic-bezier(.65, 0, .35, 1),
+      --mb var(--glide) cubic-bezier(.65, 0, .35, 1),
+      --ms var(--glide) cubic-bezier(.65, 0, .35, 1);
+  }
+
+  .frame.glide {
+    transition:
+      transform var(--glide) cubic-bezier(.65, 0, .35, 1),
+      --mt var(--glide) cubic-bezier(.65, 0, .35, 1),
+      --m0 var(--glide) cubic-bezier(.65, 0, .35, 1),
+      --mb var(--glide) cubic-bezier(.65, 0, .35, 1),
+      --ms var(--glide) cubic-bezier(.65, 0, .35, 1);
+  }
+
+  /* Edge fade configurations */
+  .frame.d-fade {
+    --m0: 0px;
+    --mt: 0px;
+    --mb: 0px;
+    --ms: 0px;
+  }
+
+  .frame.d-fade.m-case {
+    --m0: 0px;
+    --mt: 110px;
+    --mb: 60px;
+    --ms: 170px;
+  }
+
+  .frame.m-fade {
+    --m0: 0px;
+    --mt: 190px;
+    --mb: 0px;
+    --ms: 140px;
+  }
+
+  .frame.m-fade.m-case {
+    --m0: 48px;
+    --mt: 40px;
+    --mb: 70px;
+    --ms: 140px;
+  }
+
+  /* Edge fade mask applied to plate, trans, and caseplate (never to cutout) */
+  .masked-layer {
+    -webkit-mask-image:
+      linear-gradient(180deg,
+        transparent calc(var(--o, 0px) + var(--m0)),
+        rgba(0, 0, 0, .35) calc(var(--o, 0px) + var(--m0) + var(--mt) * .37),
+        #000 calc(var(--o, 0px) + var(--m0) + var(--mt)),
+        #000 calc(100% - var(--ob, 0px) - var(--mb)),
+        transparent calc(100% - var(--ob, 0px))),
+      linear-gradient(90deg,
+        transparent 0,
+        #000 var(--ms),
+        #000 calc(100% - var(--ms)),
+        transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(180deg,
+        transparent calc(var(--o, 0px) + var(--m0)),
+        rgba(0, 0, 0, .35) calc(var(--o, 0px) + var(--m0) + var(--mt) * .37),
+        #000 calc(var(--o, 0px) + var(--m0) + var(--mt)),
+        #000 calc(100% - var(--ob, 0px) - var(--mb)),
+        transparent calc(100% - var(--ob, 0px))),
+      linear-gradient(90deg,
+        transparent 0,
+        #000 var(--ms),
+        #000 calc(100% - var(--ms)),
+        transparent 100%);
+    mask-composite: intersect;
+  }
+
+  /* Frame layers */
+  .plate {
+    position: absolute;
+    left: 0;
+    top: -73.125px;
+    width: 1440px;
+    height: 956.25px;
+    object-fit: cover;
+    pointer-events: none;
+    --o: 73.125px;
+    --ob: 73.125px;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity, filter;
+  }
+
+  .wm {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1440px;
+    height: 260px;
+    overflow: visible;
+    z-index: 3;
+    pointer-events: none;
+    will-change: transform, opacity, clip-path;
+  }
+
+  .wm text {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 900;
+    font-size: 268px;
+    letter-spacing: -6px;
+  }
+
+  .cut {
+    position: absolute;
+    left: 0;
+    top: -73.125px;
+    width: 1440px;
+    height: 956.25px;
+    object-fit: cover;
+    z-index: 4;
+    pointer-events: none;
+    will-change: opacity;
+  }
+
+  /* Lanyard badge */
+  .badge {
+    position: absolute;
+    left: 986px;
+    top: -165px;
+    width: 582px;
+    height: 1030px;
+    transform-origin: 288px 0;
+    z-index: 5;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  .badge > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .badge .card {
+    position: absolute;
+    left: 172px;
+    top: 536px;
+    width: 238px;
+    height: 392px;
+    padding: 20px 16px 0 16px;
+    color: #141615;
+    font-family: 'Inter Tight', sans-serif;
+    pointer-events: none;
+  }
+
+  .badge .card h4 {
+    font-size: 30px;
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+  }
+
+  .badge .card .yr {
+    position: absolute;
+    right: 16px;
+    top: 62px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .badge .card .role {
+    margin-top: 12px;
+    padding-top: 5px;
+    border-top: 1px solid #222;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
+  }
+
+  .badge .card .ph {
+    width: 92px;
+    height: 112px;
+    margin: 12px auto;
+    border-radius: 6px;
+    background-color: #dfe4e1;
+    background-size: 471px 313px;
+    background-position: -203px -21px;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06);
+  }
+
+  .badge .card .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 6px 0 3px;
+    border-bottom: 1.5px dotted #333;
+  }
+
+  .badge .card .row b {
+    font-weight: 600;
+  }
+
+  .badge .hit {
+    position: absolute;
+    left: 160px;
+    top: 470px;
+    width: 262px;
+    height: 440px;
+    pointer-events: auto;
+    cursor: grab;
+  }
+
+  body.is-case .badge .hit,
+  body.busy .badge .hit {
+    pointer-events: none;
+  }
+
+  /* Handwriting "art-direction" */
+  .script {
+    position: absolute;
+    top: 148px;
+    left: 88px;
+    font-family: 'Caveat Brush', cursive;
+    font-size: 82px;
+    font-weight: 400;
+    line-height: 1;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    transform: rotate(-8deg);
+    transform-origin: 0 50%;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, .18);
+    z-index: 6;
+    white-space: nowrap;
+    pointer-events: none;
+    will-change: transform, opacity, clip-path;
+  }
+
+  /* Transition video */
+  .trans {
+    position: absolute;
+    inset: 0;
+    width: 1440px;
+    height: 810px;
+    object-fit: cover;
+    opacity: 0;
+    z-index: 6;
+    pointer-events: none;
+    --o: 0px;
+    --ob: 0px;
+  }
+
+  /* Case studio plate */
+  .caseplate {
+    position: absolute;
+    left: 0;
+    top: -105.47px;
+    width: 1440px;
+    height: 956.25px;
+    object-fit: cover;
+    opacity: 0;
+    z-index: 7;
+    pointer-events: none;
+    --o: 105.47px;
+    --ob: 40.78px;
+    will-change: opacity, filter;
+  }
+
+  /* Laptop screen display */
+  .screen {
+    position: absolute;
+    left: 272.8px;
+    top: 102.7px;
+    width: 894.4px;
+    height: 604.7px;
+    border-radius: 3px;
+    background: #000;
+    overflow: hidden;
+    opacity: 0;
+    z-index: 8;
+    pointer-events: none;
+    will-change: opacity;
+  }
+
+  .screen video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .screen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, 0) 38%);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .screen .flash {
+    position: absolute;
+    inset: 0;
+    background: #ffffff;
+    opacity: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .screen-hit {
+    position: absolute;
+    left: 272.8px;
+    top: 102.7px;
+    width: 894.4px;
+    height: 604.7px;
+    z-index: 9;
+    cursor: pointer;
+    display: none;
+  }
+
+  body.is-case .screen-hit {
+    display: block;
+  }
+
+  /* Viewport-pinned UI layer */
+  .ui {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  /* Top white nav tags */
+  .tag {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: var(--ink);
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 650;
+    font-size: calc(16.5 * var(--n));
+    letter-spacing: -0.02em;
+    height: calc(37 * var(--n));
+    padding: 0 calc(18 * var(--n));
+    white-space: nowrap;
+    pointer-events: auto;
+    box-shadow: 0 calc(3 * var(--n)) 0 rgba(0, 0, 0, .18), 0 calc(6 * var(--n)) calc(14 * var(--n)) rgba(0, 0, 0, .18);
+    transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .tag:hover {
+    transform: translateY(calc(-2 * var(--n))) rotate(-1.5deg);
+    box-shadow: 0 calc(5 * var(--n)) 0 rgba(0, 0, 0, .22), 0 calc(10 * var(--n)) calc(18 * var(--n)) rgba(0, 0, 0, .2);
+  }
+
+  .tag:active {
+    transform: translateY(calc(1 * var(--n)));
+    box-shadow: 0 calc(1 * var(--n)) 0 rgba(0, 0, 0, .2);
+  }
+
+  .tag.t1 { left: calc(30 * var(--n)); top: calc(7 * var(--n)); }
+  .tag.t2 { left: calc(233 * var(--n)); top: calc(7 * var(--n)); }
+  .tag.t3 { right: calc(244 * var(--n)); top: calc(7 * var(--n)); }
+  .tag.t4 { right: calc(32 * var(--n)); top: calc(7 * var(--n)); }
+
+  /* Centre logo in case mode */
+  .centre-logo {
+    position: absolute;
+    left: 50%;
+    top: calc(14 * var(--n));
+    transform: translateX(-50%);
+    color: var(--logo-ink);
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 600;
+    font-size: calc(19 * var(--n));
+    letter-spacing: 0.14em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s ease;
+    white-space: nowrap;
+  }
+
+  body.is-case .centre-logo {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Scroll hint */
+  .hint {
+    position: absolute;
+    left: 50%;
+    bottom: calc(22 * var(--n));
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(10 * var(--n));
+    font-size: calc(12 * var(--n));
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0.85;
+    color: var(--hint-ink);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .hint .drip-track {
+    position: relative;
+    width: calc(1.5 * var(--n));
+    height: calc(22 * var(--n));
+    background: color-mix(in srgb, currentColor 35%, transparent);
+    overflow: hidden;
+  }
+
+  .hint .drip-bead {
+    position: absolute;
+    left: 0;
+    top: -40%;
+    width: 100%;
+    height: 40%;
+    background: currentColor;
+    animation: drip 1.6s cubic-bezier(.6, 0, .4, 1) infinite;
+  }
+
+  @keyframes drip {
+    to { top: 100%; }
+  }
+
+  body.is-case .hint,
+  body.busy .hint {
+    visibility: hidden;
+  }
+
+  /* Punched paper ticket card (top-right in case mode) */
+  .ticket {
+    position: absolute;
+    right: calc(32 * var(--n));
+    top: calc(98 * var(--n));
+    width: calc(348 * var(--n));
+    height: calc(182 * var(--n));
+    background: #ffffff;
+    color: var(--ink);
+    border-radius: calc(3 * var(--n));
+    box-shadow: 0 calc(18 * var(--n)) calc(40 * var(--n)) rgba(0, 0, 0, .28);
+    padding: calc(26 * var(--n)) calc(34 * var(--n)) 0 calc(44 * var(--n));
+    transform-origin: 50% 0;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  body.is-case .ticket {
+    pointer-events: auto;
+  }
+
+  .ticket .hole {
+    position: absolute;
+    width: calc(21 * var(--n));
+    height: calc(21 * var(--n));
+    border-radius: 50%;
+    background: var(--stage-800);
+    box-shadow: inset 0 calc(2 * var(--n)) calc(3 * var(--n)) rgba(0, 0, 0, .35);
+  }
+
+  .ticket .hole.tl { left: calc(12 * var(--n)); top: calc(12 * var(--n)); }
+  .ticket .hole.tr { right: calc(12 * var(--n)); top: calc(12 * var(--n)); }
+  .ticket .hole.bl { left: calc(12 * var(--n)); bottom: calc(12 * var(--n)); }
+  .ticket .hole.br { right: calc(12 * var(--n)); bottom: calc(12 * var(--n)); }
+
+  .ticket h2 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: calc(50 * var(--n));
+    line-height: 1;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+
+  .ticket .rows {
+    margin-top: calc(8 * var(--n));
+  }
+
+  .ticket .trow {
+    text-align: right;
+    font-weight: 700;
+    font-size: calc(12 * var(--n));
+    letter-spacing: 0.02em;
+    padding: calc(4 * var(--n)) 0 calc(3 * var(--n));
+    border-bottom: 1.5px dotted #2a2a2a;
+    text-transform: uppercase;
+  }
+
+  /* Case description (left) */
+  .desc {
+    position: absolute;
+    left: calc(28 * var(--n));
+    top: calc(326 * var(--n));
+    width: calc(172 * var(--n));
+    color: var(--desc-ink);
+    pointer-events: none;
+  }
+
+  .desc > * {
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .desc .k {
+    font-weight: 700;
+    font-size: calc(17 * var(--n));
+    letter-spacing: -0.02em;
+  }
+
+  .desc p {
+    margin-top: calc(14 * var(--n));
+    font-size: calc(15 * var(--n));
+    line-height: 1.36;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--desc-ink) 92%, transparent);
+  }
+
+  .desc .num {
+    margin-top: calc(22 * var(--n));
+    font-size: calc(12 * var(--n));
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    color: color-mix(in srgb, var(--desc-ink) 70%, transparent);
+  }
+
+  /* Prev / Next case buttons */
+  .nav-case {
+    position: absolute;
+    bottom: calc(150 * var(--n));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(9 * var(--n));
+    color: var(--nav-ink);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+  }
+
+  body.is-case .nav-case {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  body.is-case .nav-case.prev.dim {
+    opacity: 0.45;
+  }
+
+  .nav-case.prev {
+    left: calc(95 * var(--n));
+  }
+
+  .nav-case.next {
+    right: calc(95 * var(--n));
+  }
+
+  .nav-case .c {
+    width: calc(50 * var(--n));
+    height: calc(50 * var(--n));
+    border-radius: 50%;
+    border: 1.6px solid currentColor;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .25s cubic-bezier(.2, .8, .2, 1), background-color .25s ease, border-color .25s ease, color .25s ease;
+  }
+
+  .nav-case .c svg {
+    width: calc(24 * var(--n));
+    height: calc(24 * var(--n));
+  }
+
+  .nav-case.next .c {
+    background: var(--nav-ink);
+    border-color: var(--nav-ink);
+    color: var(--accent);
+  }
+
+  .nav-case:hover .c {
+    transform: scale(1.08);
+  }
+
+  .nav-case.next:hover .c {
+    background: var(--stage-800);
+    border-color: var(--stage-800);
+    color: #ffffff;
+  }
+
+  .nav-case .lbl {
+    font-weight: 600;
+    font-size: calc(15 * var(--n));
+    line-height: 1.05;
+    text-align: center;
+  }
+
+  /* Mobile-only hero elements inside .ui */
+  .m-only {
+    display: none;
+  }
+
+  /* Small screens (<= 820px) */
+  @media (max-width: 820px) {
+    .stage {
+      background: #4a0d18;
+    }
+
+    .stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #6b0d21 0%, #c46b61 55%, #e7c1ad 80%, #f1decb 100%);
+      opacity: 0;
+      transition: opacity 1.6s cubic-bezier(.65, 0, .35, 1);
+      pointer-events: none;
+    }
+
+    .stage.m-case::before {
+      opacity: 1;
+    }
+
+    /* Hide desktop frame wordmark, script & badge */
+    .frame .wm,
+    .frame .script,
+    .frame .badge {
+      display: none !important;
+    }
+
+    .m-only {
+      display: block;
+    }
+
+    /* Mobile nav rows */
+    .tag {
+      font-size: 13px;
+      height: 30px;
+      padding: 0 12px;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, .18), 0 4px 10px rgba(0, 0, 0, .18);
+    }
+
+    .tag.t1 { left: 12px; top: 12px; right: auto; }
+    .tag.t2 { right: 12px; top: 12px; left: auto; }
+    .tag.t3 { left: 12px; top: calc(12px + 44 * var(--n)); right: auto; }
+    .tag.t4 { right: 12px; top: calc(12px + 44 * var(--n)); left: auto; }
+
+    body.is-case .tag.t3,
+    body.is-case .tag.t4 {
+      visibility: hidden;
+    }
+
+    .centre-logo {
+      display: none !important;
+    }
+
+    /* Mobile hero wordmark */
+    .m-wm {
+      position: absolute;
+      left: 3vw;
+      width: 94vw;
+      top: calc(12px + 96 * var(--n));
+      height: auto;
+      overflow: visible;
+      pointer-events: none;
+      will-change: transform, opacity, clip-path;
+    }
+
+    .m-wm text {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 900;
+      font-size: 268px;
+      letter-spacing: -6px;
+    }
+
+    /* Mobile hero script */
+    .m-script {
+      position: absolute;
+      right: 6vw;
+      top: calc(12px + 96 * var(--n) + 14vw);
+      font-family: 'Caveat Brush', cursive;
+      font-size: 15vw;
+      line-height: 1;
+      color: #ffffff;
+      transform: rotate(-7deg);
+      transform-origin: 100% 50%;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, .2);
+      white-space: nowrap;
+      pointer-events: none;
+      will-change: transform, opacity, clip-path;
+    }
+
+    /* Mobile hero badge */
+    .m-badge {
+      position: absolute;
+      right: 2vw;
+      top: calc(12px + 96 * var(--n) + 9vw);
+      width: 27vw;
+      height: calc(27vw * 1030 / 582);
+      z-index: -1;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .m-badge .badge {
+      display: block !important;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 582px;
+      height: 1030px;
+      transform-origin: 288px 0;
+      transform: translate(calc(-288px + 13.5vw), 0) scale(var(--mbs));
+    }
+
+    /* Mobile ticket */
+    .ticket {
+      left: 50%;
+      right: auto;
+      top: 62px;
+      width: min(86vw, 360px);
+      height: auto;
+      padding: 22px 26px 16px 36px;
+      border-radius: 3px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .28);
+      transform: translateX(-50%);
+    }
+
+    .ticket .hole {
+      width: 15px;
+      height: 15px;
+    }
+
+    .ticket .hole.tl { left: 9px; top: 9px; }
+    .ticket .hole.tr { right: 9px; top: 9px; }
+    .ticket .hole.bl { left: 9px; bottom: 9px; }
+    .ticket .hole.br { right: 9px; bottom: 9px; }
+
+    .ticket h2 {
+      font-size: 38px;
+    }
+
+    .ticket .rows {
+      margin-top: 6px;
+    }
+
+    .ticket .trow {
+      font-size: 11px;
+      padding: 3px 0 2px;
+    }
+
+    /* Mobile description */
+    .desc {
+      left: 50%;
+      top: calc(62px + var(--th) + 18px);
+      width: min(86vw, 360px);
+      transform: translateX(-50%);
+      text-align: center;
+      --desc-ink: #ffffff;
+    }
+
+    .desc .k {
+      font-size: 15px;
+    }
+
+    .desc p {
+      margin-top: 6px;
+      font-size: 13.5px;
+      line-height: 1.34;
+    }
+
+    .desc .num {
+      display: none;
+    }
+
+    /* Mobile prev / next row along bottom */
+    .nav-case {
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 2.2vh);
+      flex-direction: row;
+      gap: 8px;
+    }
+
+    .nav-case.prev {
+      left: 6vw;
+    }
+
+    .nav-case.next {
+      right: 6vw;
+      flex-direction: row-reverse;
+    }
+
+    .nav-case .c {
+      width: 42px;
+      height: 42px;
+    }
+
+    .nav-case .c svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-case .lbl {
+      font-size: 12.5px;
+      line-height: 1.1;
+    }
+
+    .nav-case .lbl br {
+      display: none;
+    }
+
+    /* Mobile hint */
+    .hint {
+      bottom: 18px;
+      font-size: 11px;
+      gap: 8px;
+    }
+
+    .hint .drip-track {
+      width: 1.5px;
+      height: 18px;
+    }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="frame d-fade" id="frame">
+      <!-- Hero Studio Plate -->
+      <img class="plate masked-layer" id="plate" alt="Valmonte in his burgundy studio" decoding="async">
+
+      <!-- Giant Wordmark behind man -->
+      <svg class="wm pre" id="wm" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="wmGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="1" />
+            <stop offset="0.5" stop-color="#f8ece4" stop-opacity="0.9" />
+            <stop offset="1" stop-color="#ead3c1" stop-opacity="0.28" />
+          </linearGradient>
+        </defs>
+        <text x="14" y="214" textLength="1412" lengthAdjust="spacingAndGlyphs" fill="url(#wmGrad)">VALMONTE</text>
+      </svg>
+
+      <!-- Pixel-aligned cutout of Valmonte -->
+      <img class="cut" id="cut" alt="" decoding="async">
+
+      <!-- Lanyard ID Badge -->
+      <div class="badge pre" id="badge">
+        <img id="badgeImg" alt="Valmonte Designer Card Lanyard" decoding="async">
+        <div class="card">
+          <h4>DESIGNER<br>CARD</h4>
+          <span class="yr">2026</span>
+          <div class="role">ART DIRECTOR // DESIGNER</div>
+          <div class="ph" id="badgePhoto"></div>
+          <div class="row"><span>NAME</span><b>VALMONTE</b></div>
+          <div class="row"><span>FOCUS</span><b>ART DIRECTION</b></div>
+          <div class="row"><span>TG</span><b>@VALMONTE.STUDIO</b></div>
+          <div class="row"><span>EMAIL</span><b>HI@VALMONTE.STUDIO</b></div>
+        </div>
+        <div class="hit" id="badgeHit" title="Valmonte ID Badge"></div>
+      </div>
+
+      <!-- Handwritten Script -->
+      <div class="script pre" id="script">art-direction</div>
+
+      <!-- 5.2s AI Camera Push-in Video -->
+      <video class="trans masked-layer" id="trans" muted playsinline preload="auto"></video>
+
+      <!-- Case Studio Plate (Laptop square to camera) -->
+      <img class="caseplate masked-layer" id="caseplate" alt="Silver laptop in burgundy studio" decoding="async">
+
+      <!-- Laptop Screen Display -->
+      <div class="screen" id="screen">
+        <video id="vid0" crossorigin="anonymous" muted loop playsinline preload="auto"></video>
+        <video id="vid1" crossorigin="anonymous" muted loop playsinline preload="metadata"></video>
+        <video id="vid2" crossorigin="anonymous" muted loop playsinline preload="none"></video>
+        <div class="flash" id="flash"></div>
+      </div>
+
+      <!-- Screen click target -->
+      <div class="screen-hit" id="screenHit" role="button" tabindex="0" aria-label="Next portfolio case"></div>
+    </div>
+  </div>
+
+  <!-- Viewport-pinned UI -->
+  <div class="ui" id="ui">
+    <button type="button" class="tag t1 pre" id="btnStudio">my studio</button>
+    <button type="button" class="tag t2 pre" id="btnPortfolio">portfolio</button>
+    <a href="#contacts" class="tag t3 pre" id="btnContacts">contacts</a>
+    <a href="#discuss" class="tag t4 pre" id="btnDiscuss">discuss a project</a>
+
+    <button type="button" class="centre-logo" id="btnLogo">VALMONTE</button>
+
+    <!-- Mobile-only hero elements -->
+    <svg class="m-only m-wm pre" id="mWm" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="mWmGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="1" />
+          <stop offset="0.5" stop-color="#f8ece4" stop-opacity="0.9" />
+          <stop offset="1" stop-color="#ead3c1" stop-opacity="0.3" />
+        </linearGradient>
+      </defs>
+      <text x="10" y="210" textLength="1420" lengthAdjust="spacingAndGlyphs" fill="url(#mWmGrad)">VALMONTE</text>
+    </svg>
+    <div class="m-only m-script pre" id="mScript">art-direction</div>
+    <div class="m-only m-badge pre" id="mBadge"></div>
+
+    <!-- Scroll hint -->
+    <div class="hint pre" id="hint">
+      <div class="drip-track"><div class="drip-bead"></div></div>
+      <span>scroll into the work</span>
+    </div>
+
+    <!-- Punched paper ticket -->
+    <article class="ticket" id="ticket" aria-live="polite">
+      <span class="hole tl"></span>
+      <span class="hole tr"></span>
+      <span class="hole bl"></span>
+      <span class="hole br"></span>
+      <h2 id="ticketTitle">VELL LOOKBOOK</h2>
+      <div class="rows" id="ticketRows">
+        <div class="trow">STUDIO VELL</div>
+        <div class="trow">E-COMMERCE</div>
+        <div class="trow">2026</div>
+      </div>
+    </article>
+
+    <!-- Case description -->
+    <aside class="desc" id="desc" aria-live="polite">
+      <div class="k" id="descKey">// vell lookbook</div>
+      <p id="descText">— a runway lookbook where every look steps forward on scroll and the cart follows along.</p>
+      <div class="num" id="descNum">01 / 03</div>
+    </aside>
+
+    <!-- Case prev / next buttons -->
+    <button type="button" class="nav-case prev dim" id="btnPrev" aria-label="Previous case">
+      <span class="c">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M11 6l-6 6 6 6" />
+        </svg>
+      </span>
+      <span class="lbl">previous <br>case</span>
+    </button>
+
+    <button type="button" class="nav-case next" id="btnNext" aria-label="Next case">
+      <span class="c">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </span>
+      <span class="lbl">next <br>case</span>
+    </button>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* 1. Exact Asset URLs */
+  const CF = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+  const HX = (u) => 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(u) + '&w=2048&q=85';
+  const R2 = 'https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/';
+
+  const ASSETS = {
+    plate: HX(CF + 'hf_20261204_135238_bb58a1dd-1051-4365-ae4b-06ea9ca14936.png'),
+    casePlate: HX(CF + 'hf_20261204_135240_1f9d983c-0958-4d77-9e58-ccba9c43b525.png'),
+    cut: HX(CF + 'hf_20261204_135819_ffaccb5a-22fd-474d-a327-c2a3b0a3d4af.png'),
+    badge: 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(CF + 'hf_20261111_001143_65c037e6-0768-4b12-9f17-17be132ce16b.png') + '&w=1200&q=85',
+    trans: CF + 'hf_20261204_135646_2a84c1ba-0e29-4bf2-9c73-e9abf35860dc.mp4'
+  };
+
+  const CASES = [
+    {
+      video: R2 + 'vell-lookbook.mp4',
+      title: 'VELL LOOKBOOK',
+      rows: ['STUDIO VELL', 'E-COMMERCE', '2026'],
+      key: '// vell lookbook',
+      text: '— a runway lookbook where every look steps forward on scroll and the cart follows along.'
+    },
+    {
+      video: R2 + 'vasari-vhs-hero.mp4',
+      title: 'VASARI SHELF',
+      rows: ['VASARI ARCHIVE', 'PORTFOLIO', '2026'],
+      key: '// vasari shelf',
+      text: '— a director’s archive told as a shelf of tapes: pull one out and its story plays.'
+    },
+    {
+      video: R2 + 'living-portrait-hero.mp4',
+      title: 'MINA PORTRAIT',
+      rows: ['MINA 3D', 'PERSONAL SITE', '2025'],
+      key: '// mina portrait',
+      text: '— a 3D creator’s homepage where the portrait follows your cursor and pulls faces.'
+    }
+  ];
+
+  /* DOM References */
+  const root = document.documentElement;
+  const body = document.body;
+  const stage = document.getElementById('stage');
+  const frame = document.getElementById('frame');
+  const plate = document.getElementById('plate');
+  const wm = document.getElementById('wm');
+  const cut = document.getElementById('cut');
+  const badge = document.getElementById('badge');
+  const badgeImg = document.getElementById('badgeImg');
+  const badgePhoto = document.getElementById('badgePhoto');
+  const badgeHit = document.getElementById('badgeHit');
+  const scriptEl = document.getElementById('script');
+  const trans = document.getElementById('trans');
+  const caseplate = document.getElementById('caseplate');
+  const screen = document.getElementById('screen');
+  const flash = document.getElementById('flash');
+  const screenHit = document.getElementById('screenHit');
+
+  const mWm = document.getElementById('mWm');
+  const mScript = document.getElementById('mScript');
+  const mBadge = document.getElementById('mBadge');
+
+  const hint = document.getElementById('hint');
+  const ticket = document.getElementById('ticket');
+  const ticketTitle = document.getElementById('ticketTitle');
+  const ticketRows = document.getElementById('ticketRows');
+  const desc = document.getElementById('desc');
+  const descKey = document.getElementById('descKey');
+  const descText = document.getElementById('descText');
+  const descNum = document.getElementById('descNum');
+
+  const btnStudio = document.getElementById('btnStudio');
+  const btnPortfolio = document.getElementById('btnPortfolio');
+  const btnContacts = document.getElementById('btnContacts');
+  const btnDiscuss = document.getElementById('btnDiscuss');
+  const btnLogo = document.getElementById('btnLogo');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+
+  const navTags = [btnStudio, btnPortfolio, btnContacts, btnDiscuss];
+  const caseVideos = [
+    document.getElementById('vid0'),
+    document.getElementById('vid1'),
+    document.getElementById('vid2')
+  ];
+
+  /* Assign Asset URLs */
+  plate.src = ASSETS.plate;
+  cut.src = ASSETS.cut;
+  caseplate.src = ASSETS.casePlate;
+  badgeImg.src = ASSETS.badge;
+  badgePhoto.style.backgroundImage = `url("${ASSETS.cut}")`;
+
+  CASES.forEach((c, idx) => {
+    caseVideos[idx].src = c.video;
+  });
+
+  /* Clone lanyard badge into mobile container */
+  const badgeClone = badge.cloneNode(true);
+  badgeClone.removeAttribute('id');
+  badgeClone.classList.remove('pre');
+  const cloneHit = badgeClone.querySelector('.hit');
+  if (cloneHit) cloneHit.remove();
+  mBadge.appendChild(badgeClone);
+
+  /* State */
+  let mode = 'hero'; // 'hero' | 'case'
+  let currentCase = 0;
+  let busy = false;
+  let transReady = false;
+  let swayAnim = null;
+  let lastWheelTime = 0;
+
+  /* Reduced motion */
+  const rmQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let RM = rmQuery.matches;
+  rmQuery.addEventListener('change', (e) => {
+    RM = e.matches;
+    if (RM && swayAnim) {
+      swayAnim.cancel();
+      swayAnim = null;
+    }
+  });
+  const dur = (ms) => (RM ? 0 : ms);
+
+  /* Fetch transition video into a Blob so single-keyframe playback never stalls */
+  trans.addEventListener('loadeddata', () => {
+    transReady = true;
+  }, { once: true });
+
+  fetch(ASSETS.trans)
+    .then((res) => {
+      if (!res.ok) throw new Error('Network error');
+      return res.blob();
+    })
+    .then((blob) => {
+      trans.src = URL.createObjectURL(blob);
+      trans.load();
+    })
+    .catch(() => {
+      trans.src = ASSETS.trans;
+      trans.load();
+    });
+
+  /* Frame Fitting (§7) */
+  function isMobile() {
+    return window.innerWidth <= 820;
+  }
+
+  function updateUnit() {
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const n = W <= 820 ? W / 430 : Math.min(W / 1440, H / 900);
+    root.style.setProperty('--n', n + 'px');
+    return n;
+  }
+
+  function fitHero(p) {
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const { s, x, y } = p;
+    const vl = Math.max(0, -x / s);
+    const vr = Math.min(1440, (W - x) / s);
+    const pad = 18 / s;
+
+    wm.style.left = (vl + 0.6 * pad) + 'px';
+    wm.style.width = Math.max(100, vr - vl - 1.2 * pad) + 'px';
+
+    const badgeLeft = Math.min(986, vr - pad - 417);
+    const vb = Math.min(810, (H - y) / s);
+    const badgeTop = Math.min(-165, vb - 56 / s - 935);
+    badge.style.left = badgeLeft + 'px';
+    badge.style.top = badgeTop + 'px';
+
+    scriptEl.style.left = (vl + pad + 70) + 'px';
+  }
+
+  function pose(m) {
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const mobile = W <= 820;
+    let s, x, y;
+
+    if (!mobile) {
+      const cover = Math.max(W / 1440, H / 810);
+      const u = Math.min(W / 1440, H / 900);
+
+      if (m === 'hero') {
+        s = cover;
+        x = (W - 1440 * s) / 2;
+        y = 0;
+      } else {
+        const top = 66 * u;
+        const fit = (H - top - 28 * u) / (762 - 79);
+        if (fit >= cover) {
+          s = cover;
+          y = Math.min(0, Math.max(H - 810 * s, top - 79 * s));
+        } else {
+          s = fit;
+          y = top - 79 * fit;
+        }
+        x = (W - 1440 * s) / 2;
+      }
+    } else {
+      if (m === 'hero') {
+        s = Math.min(W / 650, (0.62 * H) / 810);
+        x = W / 2 - 805 * s;
+        y = H - 790 * s;
+      } else {
+        const ticketRect = ticket.getBoundingClientRect();
+        const descRect = desc.getBoundingClientRect();
+        const ticketHeight = ticketRect.height || 175;
+        const descHeight = descRect.height || 68;
+
+        const navH = 0.022 * H + 42 + 22;
+        const uiBottom = 62 + ticketHeight + 18 + Math.max(60, descHeight) + 14;
+        s = Math.min((W - 28) / 905, Math.max(0.2, (H - navH - uiBottom) / (762 - 95)));
+        x = W / 2 - 720 * s;
+        y = H - navH - 762 * s;
+      }
+    }
+
+    return { s, x, y, mobile };
+  }
+
+  function place(m) {
+    updateUnit();
+    const mobile = isMobile();
+
+    frame.classList.toggle('d-fade', !mobile);
+    frame.classList.toggle('m-fade', mobile);
+
+    const isCasePose = m === 'case';
+    frame.classList.toggle('m-case', isCasePose);
+    stage.classList.toggle('m-case', isCasePose);
+
+    if (mobile) {
+      const mbs = (0.27 * window.innerWidth) / 582;
+      root.style.setProperty('--mbs', mbs.toFixed(5));
+      const th = ticket.getBoundingClientRect().height || 175;
+      root.style.setProperty('--th', th + 'px');
+    }
+
+    const p = pose(m);
+    frame.style.transform = `translate(${p.x}px, ${p.y}px) scale(${p.s})`;
+
+    if (!mobile && m === 'hero') {
+      fitHero(p);
+    }
+
+    // Re-measure mobile case pose after --th update so laptop sits cleanly under ticket & description
+    if (mobile && m === 'case') {
+      const th2 = ticket.getBoundingClientRect().height || 175;
+      root.style.setProperty('--th', th2 + 'px');
+      const p2 = pose('case');
+      frame.style.transform = `translate(${p2.x}px, ${p2.y}px) scale(${p2.s})`;
+    }
+  }
+
+  window.addEventListener('resize', () => {
+    frame.classList.remove('glide');
+    place(mode);
+  });
+
+  /* Helper to cancel running Web Animations on an element */
+  function clearAnims(el) {
+    if (!el || !el.getAnimations) return;
+    el.getAnimations().forEach((a) => a.cancel());
+  }
+
+  /* Badge idle sway & hover swing (§8) */
+  function startSway() {
+    if (RM) return;
+    if (swayAnim) swayAnim.cancel();
+    const target = isMobile() ? mBadge : badge;
+    swayAnim = target.animate(
+      [
+        { transform: 'rotate(-1.1deg)' },
+        { transform: 'rotate(1.1deg)' }
+      ],
+      {
+        duration: 3200,
+        iterations: Infinity,
+        direction: 'alternate',
+        easing: 'ease-in-out'
+      }
+    );
+  }
+
+  badgeHit.addEventListener('pointerenter', () => {
+    if (RM || mode !== 'hero' || busy) return;
+    badge.animate(
+      [
+        { transform: 'rotate(0deg)' },
+        { transform: 'rotate(-6deg)', offset: 0.25 },
+        { transform: 'rotate(4deg)', offset: 0.55 },
+        { transform: 'rotate(-2deg)', offset: 0.8 },
+        { transform: 'rotate(0deg)' }
+      ],
+      {
+        duration: 1400,
+        easing: 'ease-out',
+        composite: 'add'
+      }
+    );
+  });
+
+  /* Entrance Animation (§8) */
+  let entranceRan = false;
+
+  function runEntrance() {
+    if (entranceRan) return;
+    entranceRan = true;
+    document.documentElement.dataset.in = '1';
+
+    place('hero');
+
+    const preEls = document.querySelectorAll('.pre');
+    if (RM) {
+      preEls.forEach((el) => {
+        el.classList.remove('pre');
+        el.style.opacity = el === hint ? '0.85' : '1';
+      });
+      return;
+    }
+
+    // 4 nav tags
+    navTags.forEach((tag, i) => {
+      tag.classList.remove('pre');
+      tag.animate(
+        [
+          { opacity: 0, transform: 'translateY(-40px) rotate(-4deg)' },
+          { opacity: 1, transform: 'translateY(0) rotate(0deg)' }
+        ],
+        {
+          duration: 700,
+          delay: 120 + i * 80,
+          easing: 'cubic-bezier(.3, 1.5, .5, 1)',
+          fill: 'both'
+        }
+      );
+    });
+
+    // Wordmark (desktop & mobile)
+    [wm, mWm].forEach((el) => {
+      el.classList.remove('pre');
+      el.animate(
+        [
+          { opacity: 0, transform: 'translateY(60px)', clipPath: 'inset(100% 0 0 0)' },
+          { opacity: 1, transform: 'translateY(0)', clipPath: 'inset(0 0 0 0)' }
+        ],
+        {
+          duration: 1100,
+          delay: 260,
+          easing: 'cubic-bezier(.2, .8, .2, 1)',
+          fill: 'both'
+        }
+      );
+    });
+
+    // Script (desktop & mobile)
+    const activeScript = isMobile() ? mScript : scriptEl;
+    const baseRot = isMobile() ? 'rotate(-7deg)' : 'rotate(-8deg)';
+    [scriptEl, mScript].forEach((el) => {
+      el.classList.remove('pre');
+      const rot = el === mScript ? 'rotate(-7deg)' : 'rotate(-8deg)';
+      el.animate(
+        [
+          { opacity: 0, transform: rot, clipPath: 'inset(0 100% 0 0)' },
+          { opacity: 1, transform: rot, clipPath: 'inset(0 0 0 0)' }
+        ],
+        {
+          duration: 900,
+          delay: 1050,
+          easing: 'cubic-bezier(.5, 0, .3, 1)',
+          fill: 'both'
+        }
+      );
+    });
+
+    // Badge drop (desktop & mobile)
+    [badge, mBadge].forEach((el) => {
+      el.classList.remove('pre');
+      const anim = el.animate(
+        [
+          { opacity: 0, transform: 'translateY(-120%) rotate(8deg)', offset: 0 },
+          { opacity: 1, transform: 'translateY(0%) rotate(-3deg)', offset: 0.6 },
+          { opacity: 1, transform: 'translateY(0%) rotate(1.6deg)', offset: 0.8 },
+          { opacity: 1, transform: 'translateY(0%) rotate(0deg)', offset: 1 }
+        ],
+        {
+          duration: 1500,
+          delay: 700,
+          easing: 'cubic-bezier(.2, .8, .2, 1)',
+          fill: 'both'
+        }
+      );
+      if ((el === badge && !isMobile()) || (el === mBadge && isMobile())) {
+        anim.onfinish = () => {
+          startSway();
+        };
+      }
+    });
+
+    // Scroll hint
+    hint.classList.remove('pre');
+    hint.animate(
+      [
+        { opacity: 0 },
+        { opacity: 0.85 }
+      ],
+      {
+        duration: 600,
+        delay: 1800,
+        easing: 'cubic-bezier(.2, .8, .2, 1)',
+        fill: 'both'
+      }
+    );
+  }
+
+  /* Gate entrance on fonts + plate load/error, with 2.5s race and 4s failsafe */
+  const plateReady = new Promise((resolve) => {
+    if (plate.complete) resolve();
+    else {
+      plate.addEventListener('load', resolve, { once: true });
+      plate.addEventListener('error', resolve, { once: true });
+    }
+  });
+
+  const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  const timeoutRace = new Promise((resolve) => setTimeout(resolve, 2500));
+
+  Promise.race([Promise.all([fontsReady, plateReady]), timeoutRace]).then(() => {
+    requestAnimationFrame(runEntrance);
+  });
+
+  setTimeout(() => {
+    requestAnimationFrame(runEntrance);
+  }, 4000);
+
+  /* Case Video Helpers */
+  function playOnly(index) {
+    caseVideos.forEach((v, idx) => {
+      if (idx === index) {
+        v.currentTime = 0;
+        const p = v.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else {
+        v.pause();
+      }
+    });
+  }
+
+  function preloadCase(index) {
+    const v = caseVideos[index];
+    if (v && v.preload === 'none') {
+      v.preload = 'auto';
+      v.load();
+    }
+  }
+
+  function fillCase(i) {
+    const data = CASES[i];
+    ticketTitle.textContent = data.title;
+    ticketRows.innerHTML = data.rows.map((r) => `<div class="trow">${r}</div>`).join('');
+    descKey.textContent = data.key;
+    descText.textContent = data.text;
+    descNum.textContent = `${String(i + 1).padStart(2, '0')} / 03`;
+    btnPrev.classList.toggle('dim', i === 0);
+  }
+
+  /* Case UI Enter / Exit Animations (§10, §11) */
+  function caseIn(i, first) {
+    fillCase(i);
+    if (isMobile()) {
+      // Update --th after filling new ticket content
+      const th = ticket.getBoundingClientRect().height || 175;
+      root.style.setProperty('--th', th + 'px');
+      place('case');
+    }
+
+    const mobile = isMobile();
+    const baseTx = mobile ? 'translateX(-50%) ' : '';
+    const ticketDelay = first ? 150 : 0;
+    const descBaseDelay = first ? 250 : 80;
+
+    clearAnims(ticket);
+    ticket.animate(
+      [
+        { opacity: 0, transform: `${baseTx}translateY(-60px) rotate(-6deg)`, offset: 0 },
+        { opacity: 1, transform: `${baseTx}translateY(6px) rotate(1.2deg)`, offset: 0.7 },
+        { opacity: 1, transform: `${baseTx}translateY(0px) rotate(0deg)`, offset: 1 }
+      ],
+      {
+        duration: dur(800),
+        delay: dur(ticketDelay),
+        easing: 'cubic-bezier(.2, .8, .2, 1)',
+        fill: 'both'
+      }
+    );
+
+    const descChildren = Array.from(desc.children);
+    descChildren.forEach((child, k) => {
+      clearAnims(child);
+      child.animate(
+        [
+          { opacity: 0, transform: 'translateY(14px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ],
+        {
+          duration: dur(600),
+          delay: dur(descBaseDelay + k * 70),
+          easing: 'cubic-bezier(.2, .8, .2, 1)',
+          fill: 'both'
+        }
+      );
+    });
+  }
+
+  function caseOut() {
+    const mobile = isMobile();
+    const baseTx = mobile ? 'translateX(-50%) ' : '';
+
+    clearAnims(ticket);
+    ticket.animate(
+      [
+        { opacity: 1, transform: `${baseTx}translateY(0) rotate(0deg)` },
+        { opacity: 0, transform: `${baseTx}translateY(-40px) rotate(4deg)` }
+      ],
+      {
+        duration: dur(380),
+        easing: 'cubic-bezier(.5, 0, .75, 0)',
+        fill: 'both'
+      }
+    );
+
+    const descChildren = Array.from(desc.children);
+    descChildren.forEach((child, k) => {
+      clearAnims(child);
+      child.animate(
+        [
+          { opacity: 1, transform: 'translateY(0)' },
+          { opacity: 0, transform: 'translateY(-10px)' }
+        ],
+        {
+          duration: dur(300),
+          delay: dur(k * 40),
+          easing: 'cubic-bezier(.5, 0, .75, 0)',
+          fill: 'both'
+        }
+      );
+    });
+  }
+
+  /* Arrive in Case Mode (§10) */
+  function arriveCase() {
+    mode = 'case';
+    currentCase = 0;
+    body.classList.add('is-case');
+
+    plate.style.visibility = 'hidden';
+    cut.style.opacity = '0';
+
+    screen.style.opacity = '1';
+    clearAnims(flash);
+    flash.animate(
+      [
+        { opacity: 0, offset: 0 },
+        { opacity: 0.55, offset: 0.25 },
+        { opacity: 0, offset: 1 }
+      ],
+      {
+        duration: dur(600),
+        easing: 'ease-out',
+        fill: 'both'
+      }
+    );
+
+    caseVideos.forEach((v, idx) => {
+      clearAnims(v);
+      v.style.opacity = idx === 0 ? '1' : '0';
+    });
+
+    caseVideos[0].animate(
+      [
+        { opacity: 0, transform: 'scale(1.06)' },
+        { opacity: 1, transform: 'scale(1)' }
+      ],
+      {
+        duration: dur(700),
+        easing: 'cubic-bezier(.2, .8, .2, 1)',
+        fill: 'both'
+      }
+    );
+
+    playOnly(0);
+    caseIn(0, true);
+    preloadCase(1);
+
+    setTimeout(() => {
+      frame.classList.remove('glide');
+      busy = false;
+      body.classList.remove('busy');
+    }, dur(700));
+  }
+
+  /* Hero -> Laptop Dive (§9) */
+  function toCase() {
+    if (busy || mode === 'case') return;
+    busy = true;
+    body.classList.add('busy');
+
+    if (swayAnim) {
+      swayAnim.cancel();
+      swayAnim = null;
+    }
+
+    // 1. heroOut (380ms)
+    [wm, mWm].forEach((el) => {
+      clearAnims(el);
+      el.animate(
+        [
+          { opacity: 1, transform: 'translateY(0)' },
+          { opacity: 0, transform: 'translateY(-40px)' }
+        ],
+        {
+          duration: dur(380),
+          easing: 'cubic-bezier(.5, 0, .75, 0)',
+          fill: 'both'
+        }
+      );
+    });
+
+    [scriptEl, mScript].forEach((el) => {
+      const rot = el === mScript ? 'rotate(-7deg)' : 'rotate(-8deg)';
+      clearAnims(el);
+      el.animate(
+        [
+          { opacity: 1, transform: rot },
+          { opacity: 0, transform: rot }
+        ],
+        {
+          duration: dur(380),
+          easing: 'cubic-bezier(.5, 0, .75, 0)',
+          fill: 'both'
+        }
+      );
+    });
+
+    [badge, mBadge].forEach((el) => {
+      clearAnims(el);
+      el.animate(
+        [
+          { opacity: 1, transform: 'translateY(0) rotate(0deg)' },
+          { opacity: 0, transform: 'translateY(-110%) rotate(-6deg)' }
+        ],
+        {
+          duration: dur(380),
+          easing: 'cubic-bezier(.5, 0, .75, 0)',
+          fill: 'both'
+        }
+      );
+    });
+
+    setTimeout(() => {
+      // 2. Fallback if reduced motion or video not ready
+      if (RM || !transReady) {
+        place('case');
+        clearAnims(caseplate);
+        caseplate.animate(
+          [
+            { opacity: 0 },
+            { opacity: 1 }
+          ],
+          {
+            duration: dur(500),
+            easing: 'ease-out',
+            fill: 'both'
+          }
+        );
+        setTimeout(() => {
+          caseplate.style.opacity = '1';
+          arriveCase();
+        }, dur(500));
+        return;
+      }
+
+      // 3. Play transition clip + glide frame
+      trans.currentTime = 0;
+      trans.style.opacity = '1';
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          plate.style.visibility = 'hidden';
+        });
+      });
+
+      clearAnims(cut);
+      cut.animate(
+        [
+          { opacity: 1 },
+          { opacity: 0 }
+        ],
+        {
+          duration: dur(260),
+          easing: 'ease-out',
+          fill: 'both'
+        }
+      );
+
+      root.style.setProperty('--glide', '1.6s');
+      frame.classList.add('glide');
+      place('case');
+
+      // 4. Eased speed curve on rAF
+      let finished = false;
+      const finishDive = () => {
+        if (finished) return;
+        finished = true;
+        trans.pause();
+        clearAnims(caseplate);
+        caseplate.style.opacity = '1';
+        trans.style.opacity = '0';
+        arriveCase();
+      };
+
+      const stepRate = () => {
+        if (finished) return;
+        const d = trans.duration || 5.2;
+        const p = trans.currentTime / d;
+        if (trans.ended || p >= 0.995) {
+          finishDive();
+          return;
+        }
+        trans.playbackRate = Math.max(1.2, 1.8 + 2.4 * Math.sin(Math.PI * Math.min(p * 1.08, 1)));
+        requestAnimationFrame(stepRate);
+      };
+
+      trans.addEventListener('ended', finishDive, { once: true });
+      const playPromise = trans.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          finishDive();
+        });
+      }
+      requestAnimationFrame(stepRate);
+    }, dur(330));
+  }
+
+  /* Switching Cases (§11) */
+  function swapTo(n) {
+    if (busy || mode !== 'case' || n === currentCase) return;
+    busy = true;
+    body.classList.add('busy');
+
+    const oldIdx = currentCase;
+    const oldVid = caseVideos[oldIdx];
+    const newVid = caseVideos[n];
+
+    // 1. Parallel caseOut & old video fade
+    caseOut();
+    clearAnims(oldVid);
+    oldVid.animate(
+      [
+        { opacity: 1 },
+        { opacity: 0 }
+      ],
+      {
+        duration: dur(350),
+        easing: 'ease-out',
+        fill: 'both'
+      }
+    );
+
+    setTimeout(() => {
+      // 2. Pause old video
+      oldVid.pause();
+      oldVid.style.opacity = '0';
+
+      // 3. Flash 0 -> .35 -> 0 over 420ms
+      clearAnims(flash);
+      flash.animate(
+        [
+          { opacity: 0, offset: 0 },
+          { opacity: 0.35, offset: 0.25 },
+          { opacity: 0, offset: 1 }
+        ],
+        {
+          duration: dur(420),
+          easing: 'ease-out',
+          fill: 'both'
+        }
+      );
+
+      // 4. New video zoom-in
+      clearAnims(newVid);
+      newVid.style.opacity = '1';
+      newVid.animate(
+        [
+          { opacity: 0, transform: 'scale(1.04)' },
+          { opacity: 1, transform: 'scale(1)' }
+        ],
+        {
+          duration: dur(500),
+          easing: 'cubic-bezier(.2, .8, .2, 1)',
+          fill: 'both'
+        }
+      );
+
+      // 5. Play new video, update ticket & description, preload next
+      currentCase = n;
+      playOnly(n);
+      caseIn(n, false);
+      preloadCase((n + 1) % CASES.length);
+
+      // 6. Release busy after 520ms
+      setTimeout(() => {
+        busy = false;
+        body.classList.remove('busy');
+      }, dur(520));
+    }, dur(360));
+  }
+
+  function nextCase() {
+    if (busy) return;
+    if (mode === 'hero') {
+      toCase();
+      return;
+    }
+    const nextIdx = (currentCase + 1) % CASES.length;
+    swapTo(nextIdx);
+  }
+
+  function prevCase() {
+    if (busy || mode !== 'case') return;
+    if (currentCase === 0) {
+      toHero();
+      return;
+    }
+    swapTo(currentCase - 1);
+  }
+
+  /* Back to Hero (§12) */
+  function toHero() {
+    if (busy || mode === 'hero') return;
+    busy = true;
+    body.classList.add('busy');
+
+    // 1. caseOut, pause videos, fade screen out over 300ms
+    caseOut();
+    caseVideos.forEach((v) => v.pause());
+
+    clearAnims(screen);
+    screen.animate(
+      [
+        { opacity: 1 },
+        { opacity: 0 }
+      ],
+      {
+        duration: dur(300),
+        easing: 'ease-out',
+        fill: 'both'
+      }
+    );
+
+    // 2. Remove is-case, glide frame back to hero
+    body.classList.remove('is-case');
+    mode = 'hero';
+
+    root.style.setProperty('--glide', '.9s');
+    frame.classList.add('glide');
+    place('hero');
+
+    // 3. Unhide plate, fade cutout 0 -> 1 over 700ms (delay 150)
+    plate.style.visibility = 'visible';
+    clearAnims(cut);
+    cut.animate(
+      [
+        { opacity: 0 },
+        { opacity: 1 }
+      ],
+      {
+        duration: dur(700),
+        delay: dur(150),
+        easing: 'cubic-bezier(.2, .8, .2, 1)',
+        fill: 'both'
+      }
+    );
+
+    // 4. Blurred zoom-out crossfade from caseplate to plate
+    clearAnims(caseplate);
+    const cpAnim = caseplate.animate(
+      [
+        { opacity: 1, filter: 'blur(0px)' },
+        { opacity: 0, filter: 'blur(12px)' }
+      ],
+      {
+        duration: dur(800),
+        easing: 'cubic-bezier(.65, 0, .35, 1)',
+        fill: 'both'
+      }
+    );
+    cpAnim.onfinish = () => {
+      caseplate.style.opacity = '0';
+      caseplate.style.filter = 'none';
+    };
+
+    clearAnims(plate);
+    const plAnim = plate.animate(
+      [
+        { transform: 'scale(1.12)', filter: 'blur(8px)' },
+        { transform: 'scale(1)', filter: 'blur(0px)' }
+      ],
+      {
+        duration: dur(900),
+        easing: 'cubic-bezier(.2, .8, .2, 1)',
+        fill: 'both'
+      }
+    );
+    plAnim.onfinish = () => {
+      plate.style.transform = 'none';
+      plate.style.filter = 'none';
+    };
+
+    // 5. After 250ms, run heroIn
+    setTimeout(() => {
+      [wm, mWm].forEach((el) => {
+        clearAnims(el);
+        el.animate(
+          [
+            { opacity: 0, transform: 'translateY(40px)', clipPath: 'inset(0 0 0 0)' },
+            { opacity: 1, transform: 'translateY(0)', clipPath: 'inset(0 0 0 0)' }
+          ],
+          {
+            duration: dur(700),
+            easing: 'cubic-bezier(.2, .8, .2, 1)',
+            fill: 'both'
+          }
+        );
+      });
+
+      [scriptEl, mScript].forEach((el) => {
+        const rot = el === mScript ? 'rotate(-7deg)' : 'rotate(-8deg)';
+        clearAnims(el);
+        el.animate(
+          [
+            { opacity: 0, transform: rot, clipPath: 'inset(0 100% 0 0)' },
+            { opacity: 1, transform: rot, clipPath: 'inset(0 0 0 0)' }
+          ],
+          {
+            duration: dur(700),
+            delay: dur(250),
+            easing: 'cubic-bezier(.5, 0, .3, 1)',
+            fill: 'both'
+          }
+        );
+      });
+
+      [badge, mBadge].forEach((el) => {
+        clearAnims(el);
+        const anim = el.animate(
+          [
+            { opacity: 0, transform: 'translateY(-110%) rotate(6deg)', offset: 0 },
+            { opacity: 1, transform: 'translateY(0%) rotate(-2deg)', offset: 0.7 },
+            { opacity: 1, transform: 'translateY(0%) rotate(0deg)', offset: 1 }
+          ],
+          {
+            duration: dur(1100),
+            easing: 'cubic-bezier(.2, .8, .2, 1)',
+            fill: 'both'
+          }
+        );
+        if ((el === badge && !isMobile()) || (el === mBadge && isMobile())) {
+          anim.onfinish = () => {
+            if (mode === 'hero') startSway();
+          };
+        }
+      });
+    }, dur(250));
+
+    // 6. Release busy after 1000ms
+    setTimeout(() => {
+      frame.classList.remove('glide');
+      screen.style.opacity = '0';
+      caseVideos.forEach((v) => {
+        v.style.opacity = '0';
+      });
+      busy = false;
+      body.classList.remove('busy');
+    }, dur(1000));
+  }
+
+  /* Interactions: Wheel, Touch, Keyboard, Clicks (§9, §11, §12) */
+  window.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (busy) return;
+    if (Math.abs(e.deltaY) < 18) return;
+
+    const now = performance.now();
+    if (now - lastWheelTime < 900) return;
+    lastWheelTime = now;
+
+    if (e.deltaY > 0) {
+      if (mode === 'hero') toCase();
+      else nextCase();
+    } else {
+      if (mode === 'case') prevCase();
+    }
+  }, { passive: false });
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  window.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  window.addEventListener('touchend', (e) => {
+    if (busy || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 40) return;
+
+    if (Math.abs(dy) >= Math.abs(dx)) {
+      if (dy < 0) {
+        // Swipe up -> dive / next
+        if (mode === 'hero') toCase();
+        else nextCase();
+      } else {
+        // Swipe down -> prev
+        if (mode === 'case') prevCase();
+      }
+    } else if (mode === 'case') {
+      if (dx < 0) nextCase(); // Swipe left -> next
+      else prevCase();        // Swipe right -> prev
+    }
+  }, { passive: true });
+
+  window.addEventListener('keydown', (e) => {
+    if (busy) return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault();
+      if (mode === 'hero') toCase();
+      else nextCase();
+    } else if (e.key === 'ArrowRight') {
+      if (mode === 'case') {
+        e.preventDefault();
+        nextCase();
+      }
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'ArrowLeft') {
+      if (mode === 'case') {
+        e.preventDefault();
+        prevCase();
+      }
+    }
+  });
+
+  /* Button & Link Clicks */
+  btnPortfolio.addEventListener('click', () => {
+    if (mode === 'hero') toCase();
+  });
+
+  btnStudio.addEventListener('click', () => {
+    if (mode === 'case') toHero();
+  });
+
+  btnLogo.addEventListener('click', () => {
+    if (mode === 'case') toHero();
+  });
+
+  btnPrev.addEventListener('click', prevCase);
+  btnNext.addEventListener('click', nextCase);
+
+  screenHit.addEventListener('click', nextCase);
+  screenHit.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      nextCase();
+    }
+  });
+
+  btnContacts.addEventListener('click', (e) => {
+    e.preventDefault();
+  });
+
+  btnDiscuss.addEventListener('click', (e) => {
+    e.preventDefault();
+  });
+
+  /* Initial layout pass */
+  place('hero');
+})();
+</script>
+</body>
+</html>
